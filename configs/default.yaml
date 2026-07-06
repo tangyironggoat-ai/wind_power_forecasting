@@ -1,0 +1,127 @@
+# 这个配置文件是整个项目的“控制面板”。
+# 训练脚本、推理脚本、API 都会优先读取这里的参数，尽量不要在代码里硬改超参数。
+project:
+  # 项目名称，只用于报告和日志标识。
+  name: wind_power_forecasting
+  # 随机种子：用于尽量保证每次训练结果接近。
+  seed: 42
+  # auto 表示自动选择 GPU；没有 GPU 时自动使用 CPU。
+  device: auto
+
+data:
+  # 单个 Excel 路径，保留给只训练一个文件的场景。
+  excel_path: ../WindPower-Prediction-main/model/历史数据集/风场25年历史数据表（15分钟）.xlsx
+  # 当前实际训练使用 2024 和 2025 两个真实历史 Excel 文件。
+  excel_paths:
+    - ../WindPower-Prediction-main/model/历史数据集/风场24年历史数据表（15分钟）.xlsx
+    - ../WindPower-Prediction-main/model/历史数据集/风场25年历史数据表（15分钟）.xlsx
+  # 综述 PDF 只用于项目说明和方法背景，不从 PDF 中抽取训练数据。
+  pdf_path: ../WindPower-Prediction-main/model/风功率预测关键技术及其研究应用综述_王磊.pdf
+  # auto 表示由 data_audit.py 自动识别 sheet 和字段。
+  sheet_power: auto
+  sheet_wind: auto
+  time_col: auto
+  target_col: auto
+  wind_cols: auto
+  # 如果 Excel 能读到装机容量，则自动使用；读不到时可以手动填，例如 100。
+  capacity_mw: null
+  # 当前数据确认是 15 分钟采样；如果换成 5 分钟/10 分钟，需要同步修改。
+  freq_minutes: 15
+  # aggregate：把多台风机风速汇总成均值/最大/最小/标准差，默认更稳。
+  # raw：直接使用所有有效 Sxx 风速列，适合后续做对比实验。
+  feature_mode: aggregate
+  # 是否加入 hour/day/month 等周期时间特征。
+  use_time_features: true
+  # 风速列缺失率超过这个阈值会被剔除，避免长缺失列污染模型。
+  max_wind_missing_rate: 0.05
+  # 功率目标缺失率超过这个阈值会停止训练，避免用质量过低的数据训练。
+  max_target_missing_rate: 0.05
+  # 功率短缺口最多插值多少个连续 15 分钟点；长缺口不随便填。
+  target_interpolate_limit_steps: 4
+  # 清洗后至少需要多少有效行，太少就停止。
+  min_effective_samples: 1000
+
+task:
+  # 输入窗口长度：96 个 15 分钟点 = 过去 24 小时。
+  input_len: 96
+  # 预测步长：1=15分钟，4=60分钟，16=240分钟。
+  pred_lens: [1, 4, 16]
+  # 时间序列必须按时间顺序切分，不能随机切分。
+  train_ratio: 0.7
+  val_ratio: 0.1
+  test_ratio: 0.2
+  # 滑动窗口每次向前移动几个时间步，1 表示最密集构造样本。
+  window_stride: 1
+
+training:
+  # batch_size 越大训练越快但更吃显存。
+  batch_size: 1024
+  # 最大训练轮数；early stopping 可能提前停止。
+  epochs: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  # 验证集长时间不变好就提前停止，防止过拟合和浪费时间。
+  early_stopping_patience: 3
+  min_delta: 0.0001
+  loss: mse
+  optimizer: adamw
+  # 验证损失不下降时降低学习率。
+  scheduler_factor: 0.5
+  scheduler_patience: 3
+  # 梯度裁剪，防止 RNN/GRU/LSTM 训练时梯度爆炸。
+  gradient_clip: 1.0
+  # 已经生成过预测结果和模型文件时跳过，方便断点续跑。
+  skip_existing: true
+
+model_params:
+  # LSTM/GRU/TCN/主模型的结构参数都在这里改。
+  # 增大 hidden_size 或 channels 往往会提升容量，但也会更慢、更容易过拟合。
+  lstm:
+    hidden_size: 32
+    num_layers: 1
+    dropout: 0.0
+  gru:
+    hidden_size: 32
+    num_layers: 1
+    dropout: 0.0
+  tcn:
+    channels: [16]
+    kernel_size: 3
+    dropout: 0.1
+  tcn_gru_attention:
+    tcn_channels: [8]
+    kernel_size: 3
+    gru_hidden_size: 16
+    gru_layers: 1
+    dropout: 0.1
+
+models:
+  # 本项目会尝试运行的模型列表。
+  run_models:
+    - persistence
+    - lstm
+    - gru
+    - tcn
+    - tcn_gru_attention
+  # 为了控制训练成本，LSTM/GRU/TCN 默认只做 15 分钟单步对比。
+  single_step_models:
+    - lstm
+    - gru
+    - tcn
+  # 多步预测默认保留 Persistence 基线和 TCN-GRU-Attention 主模型。
+  multi_step_models:
+    - persistence
+    - tcn_gru_attention
+
+metrics:
+  # MAPE 计算时会过滤真实功率绝对值小于该阈值的样本，避免除以接近 0 的值。
+  mape_epsilon: 1.0
+
+output:
+  # 所有报告、指标、预测 CSV、图片、日志输出目录。
+  output_dir: outputs
+  # 模型权重、scaler、特征配置保存目录。
+  model_dir: models
+  save_predictions: true
+  save_figures: true
+  save_logs: true
