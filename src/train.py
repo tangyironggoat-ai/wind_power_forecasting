@@ -264,6 +264,27 @@ def write_final_report(output_dir: Path, audit: dict, data_meta: dict, metrics: 
     """把数据、模型、指标和部署方式汇总成 final_report.md。"""
     overall = metrics[metrics["step"] == "overall"].sort_values("MAE")
     best = overall.iloc[0].to_dict() if not overall.empty else {}
+    feature_mode = str(data_meta.get("feature_mode", "aggregate"))
+    output_label = output_dir.as_posix()
+    if feature_mode == "raw_drop_missing_windows":
+        cleaning_notes = [
+            "- All raw Sxx wind-speed columns are retained, including S16 and S20.",
+            "- Wind-speed missing values are not imputed in this mode.",
+            "- Sliding windows containing missing wind speed values are skipped by `build_windows`, so missing periods do not participate in training, validation, or testing samples.",
+        ]
+        missing_limit_note = "- Long missing raw wind periods reduce the number of usable windows, but the corresponding turbine columns are not dropped."
+    elif feature_mode == "raw_spatial_impute":
+        cleaning_notes = [
+            "- All raw Sxx wind-speed columns are retained, including S16 and S20.",
+            "- Missing wind-speed values are estimated from nearby turbines using longitude, latitude, and elevation distance, and missing-flag features are added.",
+        ]
+        missing_limit_note = "- Spatially imputed wind-speed values are estimates; compare this run with the no-imputation `raw_drop_missing_windows` strategy before choosing a final production setup."
+    else:
+        cleaning_notes = [
+            "- Wind columns over the configured missing-rate threshold were excluded before feature construction.",
+            "- Remaining wind-speed gaps were filled only after the column-selection step.",
+        ]
+        missing_limit_note = "- Long missing periods in some raw wind columns are excluded according to the configured threshold."
     lines = [
         "# Final Project Report",
         "",
@@ -286,12 +307,13 @@ def write_final_report(output_dir: Path, audit: dict, data_meta: dict, metrics: 
         f"- Feature mode: `{data_meta['feature_mode']}`",
         f"- Feature columns: `{', '.join(data_meta['feature_columns'])}`",
         f"- Dropped wind columns: `{', '.join(data_meta['dropped_wind_columns']) or 'none'}`",
+        f"- Turbine static features: `{data_meta.get('turbine_static_feature_columns') or 'disabled'}`",
         "",
         "## Cleaning",
         "",
         f"- Target missing rate before interpolation: {data_meta['target_missing_rate_before_interpolation']:.4%}",
         "- Short target gaps were interpolated only within the configured limit.",
-        "- Wind columns over the configured missing-rate threshold were excluded before feature construction.",
+        *cleaning_notes,
         "- Negative power and out-of-range wind speed values were treated as invalid.",
         "",
         "## Task Definition",
@@ -333,20 +355,21 @@ def write_final_report(output_dir: Path, audit: dict, data_meta: dict, metrics: 
         )
     lines.extend(
         [
-            "- Full metrics are saved in `outputs/metrics.csv` and `outputs/metrics.json`.",
+            f"- Full metrics are saved in `{output_label}/metrics.csv` and `{output_label}/metrics.json`.",
             "- MAPE uses a safe filter: true power values with absolute value below metrics.mape_epsilon are excluded from MAPE denominator.",
             "- In this run, the lightweight TCN-GRU-Attention model did not outperform Persistence for multi-step horizons; this is reported as-is and should guide later tuning.",
             "",
             "## Prediction Curve Analysis",
             "",
-            "- Prediction and error curves are saved under `outputs/figures` for each trained run.",
+            f"- Prediction and error curves are saved under `{output_label}/figures` for each trained run.",
             "- Curves should be inspected together with MAE/RMSE because low-power periods can make percentage errors unstable.",
             "",
             "## Limitations",
             "",
             "- Current inputs are restricted to historical measured power and wind speed.",
-            "- NWP, wind direction, temperature, pressure, humidity, theoretical power, and existing forecast power are not used.",
-            "- Long missing periods in some raw wind columns are excluded according to the configured threshold.",
+            "- Fixed turbine metadata such as capacity, longitude, latitude, and elevation can be used when enabled by config.",
+            "- NWP, wind direction, temperature, pressure, humidity, theoretical power, available power, and existing forecast power are not used.",
+            missing_limit_note,
             "",
             "## Deployment",
             "",

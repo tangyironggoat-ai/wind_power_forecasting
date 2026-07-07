@@ -1,0 +1,60 @@
+{
+  "runs": [
+    {
+      "model": "persistence",
+      "pred_len": 1,
+      "model_path": null
+    },
+    {
+      "model": "lstm",
+      "pred_len": 1,
+      "model_path": "F:\\Wind Power Prediction\\wind_power_forecasting\\models_raw\\best_lstm_pred1.pt",
+      "elapsed_seconds": 10.034368515014648
+    },
+    {
+      "model": "gru",
+      "pred_len": 1,
+      "model_path": "F:\\Wind Power Prediction\\wind_power_forecasting\\models_raw\\best_gru_pred1.pt",
+      "elapsed_seconds": 11.397290706634521
+    },
+    {
+      "model": "tcn",
+      "pred_len": 1,
+      "model_path": "F:\\Wind Power Prediction\\wind_power_forecasting\\models_raw\\best_tcn_pred1.pt",
+      "elapsed_seconds": 12.248260498046875
+    },
+    {
+      "model": "tcn_gru_attention",
+      "pred_len": 1,
+      "model_path": "F:\\Wind Power Prediction\\wind_power_forecasting\\models_raw\\best_tcn_gru_attention_pred1.pt",
+      "elapsed_seconds": 11.6391761302948
+    },
+    {
+      "model": "persistence",
+      "pred_len": 4,
+      "model_path": null
+    },
+    {
+      "model": "tcn_gru_attention",
+      "pred_len": 4,
+      "model_path": "F:\\Wind Power Prediction\\wind_power_forecasting\\models_raw\\best_tcn_gru_attention_pred4.pt",
+      "elapsed_seconds": 11.884068965911865
+    },
+    {
+      "model": "persistence",
+      "pred_len": 16,
+      "model_path": null
+    },
+    {
+      "model": "tcn_gru_attention",
+      "pred_len": 16,
+      "model_path": "F:\\Wind Power Prediction\\wind_power_forecasting\\models_raw\\best_tcn_gru_attention_pred16.pt",
+      "elapsed_seconds": 11.980822801589966
+    }
+  ],
+  "best_overall": {
+    "model": "persistence",
+    "pred_len": 1,
+    "MAE": 2.258128535009892
+  }
+}

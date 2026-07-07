@@ -1,0 +1,119 @@
+2026-07-07 16:14:06,695 | INFO | Starting project training with config=configs/raw.yaml
+2026-07-07 16:14:06,697 | INFO | Using device=cuda
+2026-07-07 16:16:49,768 | INFO | Running model=persistence pred_len=1
+2026-07-07 16:16:51,186 | INFO | Running model=lstm pred_len=1
+2026-07-07 16:16:59,917 | INFO | lstm pred_len=1 epoch=001 train_loss=0.331252 val_loss=0.197784
+2026-07-07 16:17:01,175 | INFO | lstm pred_len=1 epoch=002 train_loss=0.088368 val_loss=0.097925
+2026-07-07 16:17:02,676 | INFO | lstm pred_len=1 epoch=003 train_loss=0.053665 val_loss=0.075914
+2026-07-07 16:17:03,984 | INFO | lstm pred_len=1 epoch=004 train_loss=0.042480 val_loss=0.063345
+2026-07-07 16:17:05,348 | INFO | lstm pred_len=1 epoch=005 train_loss=0.037191 val_loss=0.060307
+2026-07-07 16:17:06,927 | INFO | lstm pred_len=1 epoch=006 train_loss=0.034194 val_loss=0.053887
+2026-07-07 16:17:08,426 | INFO | lstm pred_len=1 epoch=007 train_loss=0.032232 val_loss=0.051988
+2026-07-07 16:17:09,907 | INFO | lstm pred_len=1 epoch=008 train_loss=0.030912 val_loss=0.049312
+2026-07-07 16:17:11,773 | INFO | Running model=gru pred_len=1
+2026-07-07 16:17:13,572 | INFO | gru pred_len=1 epoch=001 train_loss=0.325221 val_loss=0.158198
+2026-07-07 16:17:15,007 | INFO | gru pred_len=1 epoch=002 train_loss=0.083081 val_loss=0.077861
+2026-07-07 16:17:16,414 | INFO | gru pred_len=1 epoch=003 train_loss=0.052618 val_loss=0.064579
+2026-07-07 16:17:18,018 | INFO | gru pred_len=1 epoch=004 train_loss=0.044348 val_loss=0.057577
+2026-07-07 16:17:19,441 | INFO | gru pred_len=1 epoch=005 train_loss=0.039861 val_loss=0.055725
+2026-07-07 16:17:20,855 | INFO | gru pred_len=1 epoch=006 train_loss=0.036771 val_loss=0.051928
+2026-07-07 16:17:22,459 | INFO | gru pred_len=1 epoch=007 train_loss=0.034654 val_loss=0.048647
+2026-07-07 16:17:23,866 | INFO | gru pred_len=1 epoch=008 train_loss=0.033038 val_loss=0.047272
+2026-07-07 16:17:25,566 | INFO | Running model=tcn pred_len=1
+2026-07-07 16:17:29,255 | INFO | tcn pred_len=1 epoch=001 train_loss=0.271146 val_loss=0.132027
+2026-07-07 16:17:30,435 | INFO | tcn pred_len=1 epoch=002 train_loss=0.115823 val_loss=0.088267
+2026-07-07 16:17:31,687 | INFO | tcn pred_len=1 epoch=003 train_loss=0.085921 val_loss=0.074768
+2026-07-07 16:17:33,166 | INFO | tcn pred_len=1 epoch=004 train_loss=0.073159 val_loss=0.075202
+2026-07-07 16:17:34,493 | INFO | tcn pred_len=1 epoch=005 train_loss=0.064596 val_loss=0.072738
+2026-07-07 16:17:35,865 | INFO | tcn pred_len=1 epoch=006 train_loss=0.057436 val_loss=0.063996
+2026-07-07 16:17:37,270 | INFO | tcn pred_len=1 epoch=007 train_loss=0.052680 val_loss=0.062084
+2026-07-07 16:17:38,865 | INFO | tcn pred_len=1 epoch=008 train_loss=0.049113 val_loss=0.057743
+2026-07-07 16:17:40,666 | INFO | Running model=tcn_gru_attention pred_len=1
+2026-07-07 16:17:43,533 | INFO | tcn_gru_attention pred_len=1 epoch=001 train_loss=0.790946 val_loss=0.448716
+2026-07-07 16:17:44,998 | INFO | tcn_gru_attention pred_len=1 epoch=002 train_loss=0.703175 val_loss=0.432092
+2026-07-07 16:17:46,474 | INFO | tcn_gru_attention pred_len=1 epoch=003 train_loss=0.658787 val_loss=0.422833
+2026-07-07 16:17:47,989 | INFO | tcn_gru_attention pred_len=1 epoch=004 train_loss=0.596135 val_loss=0.397314
+2026-07-07 16:17:49,673 | INFO | tcn_gru_attention pred_len=1 epoch=005 train_loss=0.498008 val_loss=0.347417
+2026-07-07 16:17:51,253 | INFO | tcn_gru_attention pred_len=1 epoch=006 train_loss=0.426204 val_loss=0.339708
+2026-07-07 16:17:52,732 | INFO | tcn_gru_attention pred_len=1 epoch=007 train_loss=0.391651 val_loss=0.390423
+2026-07-07 16:17:54,489 | INFO | tcn_gru_attention pred_len=1 epoch=008 train_loss=0.364725 val_loss=0.366702
+2026-07-07 16:18:03,135 | INFO | Running model=persistence pred_len=4
+2026-07-07 16:18:05,414 | INFO | Running model=tcn_gru_attention pred_len=4
+2026-07-07 16:18:07,688 | INFO | tcn_gru_attention pred_len=4 epoch=001 train_loss=0.961446 val_loss=0.519439
+2026-07-07 16:18:09,121 | INFO | tcn_gru_attention pred_len=4 epoch=002 train_loss=0.764405 val_loss=0.452414
+2026-07-07 16:18:10,509 | INFO | tcn_gru_attention pred_len=4 epoch=003 train_loss=0.696329 val_loss=0.440608
+2026-07-07 16:18:12,041 | INFO | tcn_gru_attention pred_len=4 epoch=004 train_loss=0.637659 val_loss=0.464644
+2026-07-07 16:18:13,817 | INFO | tcn_gru_attention pred_len=4 epoch=005 train_loss=0.572561 val_loss=0.413146
+2026-07-07 16:18:15,433 | INFO | tcn_gru_attention pred_len=4 epoch=006 train_loss=0.513434 val_loss=0.401958
+2026-07-07 16:18:17,028 | INFO | tcn_gru_attention pred_len=4 epoch=007 train_loss=0.463188 val_loss=0.414677
+2026-07-07 16:18:18,911 | INFO | tcn_gru_attention pred_len=4 epoch=008 train_loss=0.429698 val_loss=0.455309
+2026-07-07 16:18:28,298 | INFO | Running model=persistence pred_len=16
+2026-07-07 16:18:34,556 | INFO | Running model=tcn_gru_attention pred_len=16
+2026-07-07 16:18:36,442 | INFO | tcn_gru_attention pred_len=16 epoch=001 train_loss=1.093031 val_loss=0.580995
+2026-07-07 16:18:37,840 | INFO | tcn_gru_attention pred_len=16 epoch=002 train_loss=0.894764 val_loss=0.507111
+2026-07-07 16:18:39,252 | INFO | tcn_gru_attention pred_len=16 epoch=003 train_loss=0.832869 val_loss=0.478928
+2026-07-07 16:18:40,722 | INFO | tcn_gru_attention pred_len=16 epoch=004 train_loss=0.798110 val_loss=0.485386
+2026-07-07 16:18:42,137 | INFO | tcn_gru_attention pred_len=16 epoch=005 train_loss=0.761178 val_loss=0.469327
+2026-07-07 16:18:43,902 | INFO | tcn_gru_attention pred_len=16 epoch=006 train_loss=0.714367 val_loss=0.472399
+2026-07-07 16:18:45,422 | INFO | tcn_gru_attention pred_len=16 epoch=007 train_loss=0.644280 val_loss=0.440908
+2026-07-07 16:18:46,951 | INFO | tcn_gru_attention pred_len=16 epoch=008 train_loss=0.570124 val_loss=0.416814
+2026-07-07 16:18:53,794 | INFO | Training finished. Outputs saved to F:\Wind Power Prediction\wind_power_forecasting\outputs_raw
+2026-07-07 16:55:41,300 | INFO | Starting project training with config=configs\raw.yaml
+2026-07-07 16:55:41,301 | INFO | Using device=cuda
+2026-07-07 16:57:45,049 | INFO | Running model=persistence pred_len=1
+2026-07-07 16:57:45,896 | INFO | Running model=lstm pred_len=1
+2026-07-07 16:57:51,567 | INFO | lstm pred_len=1 epoch=001 train_loss=0.258631 val_loss=0.139889
+2026-07-07 16:57:52,532 | INFO | lstm pred_len=1 epoch=002 train_loss=0.077378 val_loss=0.080601
+2026-07-07 16:57:53,520 | INFO | lstm pred_len=1 epoch=003 train_loss=0.052437 val_loss=0.065838
+2026-07-07 16:57:54,693 | INFO | lstm pred_len=1 epoch=004 train_loss=0.043140 val_loss=0.059640
+2026-07-07 16:57:55,674 | INFO | lstm pred_len=1 epoch=005 train_loss=0.038154 val_loss=0.055923
+2026-07-07 16:57:56,832 | INFO | lstm pred_len=1 epoch=006 train_loss=0.035326 val_loss=0.052355
+2026-07-07 16:57:57,860 | INFO | lstm pred_len=1 epoch=007 train_loss=0.033034 val_loss=0.051121
+2026-07-07 16:57:58,902 | INFO | lstm pred_len=1 epoch=008 train_loss=0.031476 val_loss=0.049238
+2026-07-07 16:58:00,192 | INFO | Running model=gru pred_len=1
+2026-07-07 16:58:01,821 | INFO | gru pred_len=1 epoch=001 train_loss=0.231448 val_loss=0.099802
+2026-07-07 16:58:02,939 | INFO | gru pred_len=1 epoch=002 train_loss=0.067480 val_loss=0.068388
+2026-07-07 16:58:04,064 | INFO | gru pred_len=1 epoch=003 train_loss=0.049602 val_loss=0.060813
+2026-07-07 16:58:05,387 | INFO | gru pred_len=1 epoch=004 train_loss=0.042472 val_loss=0.055673
+2026-07-07 16:58:06,505 | INFO | gru pred_len=1 epoch=005 train_loss=0.038662 val_loss=0.053322
+2026-07-07 16:58:08,173 | INFO | gru pred_len=1 epoch=006 train_loss=0.035944 val_loss=0.052916
+2026-07-07 16:58:09,356 | INFO | gru pred_len=1 epoch=007 train_loss=0.034324 val_loss=0.050024
+2026-07-07 16:58:10,498 | INFO | gru pred_len=1 epoch=008 train_loss=0.032606 val_loss=0.047900
+2026-07-07 16:58:11,731 | INFO | Running model=tcn pred_len=1
+2026-07-07 16:58:14,441 | INFO | tcn pred_len=1 epoch=001 train_loss=0.370907 val_loss=0.149064
+2026-07-07 16:58:15,620 | INFO | tcn pred_len=1 epoch=002 train_loss=0.134239 val_loss=0.092070
+2026-07-07 16:58:16,987 | INFO | tcn pred_len=1 epoch=003 train_loss=0.088871 val_loss=0.075253
+2026-07-07 16:58:18,102 | INFO | tcn pred_len=1 epoch=004 train_loss=0.071417 val_loss=0.068255
+2026-07-07 16:58:19,222 | INFO | tcn pred_len=1 epoch=005 train_loss=0.062049 val_loss=0.063142
+2026-07-07 16:58:20,492 | INFO | tcn pred_len=1 epoch=006 train_loss=0.056860 val_loss=0.059960
+2026-07-07 16:58:21,563 | INFO | tcn pred_len=1 epoch=007 train_loss=0.052463 val_loss=0.058909
+2026-07-07 16:58:22,614 | INFO | tcn pred_len=1 epoch=008 train_loss=0.049307 val_loss=0.059040
+2026-07-07 16:58:24,124 | INFO | Running model=tcn_gru_attention pred_len=1
+2026-07-07 16:58:25,974 | INFO | tcn_gru_attention pred_len=1 epoch=001 train_loss=0.889519 val_loss=0.500856
+2026-07-07 16:58:27,152 | INFO | tcn_gru_attention pred_len=1 epoch=002 train_loss=0.754915 val_loss=0.457048
+2026-07-07 16:58:28,516 | INFO | tcn_gru_attention pred_len=1 epoch=003 train_loss=0.706788 val_loss=0.429493
+2026-07-07 16:58:29,720 | INFO | tcn_gru_attention pred_len=1 epoch=004 train_loss=0.664750 val_loss=0.419873
+2026-07-07 16:58:31,047 | INFO | tcn_gru_attention pred_len=1 epoch=005 train_loss=0.564413 val_loss=0.368177
+2026-07-07 16:58:32,174 | INFO | tcn_gru_attention pred_len=1 epoch=006 train_loss=0.428081 val_loss=0.316830
+2026-07-07 16:58:33,290 | INFO | tcn_gru_attention pred_len=1 epoch=007 train_loss=0.349335 val_loss=0.282698
+2026-07-07 16:58:34,551 | INFO | tcn_gru_attention pred_len=1 epoch=008 train_loss=0.301588 val_loss=0.274367
+2026-07-07 16:58:40,974 | INFO | Running model=persistence pred_len=4
+2026-07-07 16:58:42,409 | INFO | Running model=tcn_gru_attention pred_len=4
+2026-07-07 16:58:44,451 | INFO | tcn_gru_attention pred_len=4 epoch=001 train_loss=0.929512 val_loss=0.520139
+2026-07-07 16:58:45,551 | INFO | tcn_gru_attention pred_len=4 epoch=002 train_loss=0.792198 val_loss=0.469347
+2026-07-07 16:58:46,646 | INFO | tcn_gru_attention pred_len=4 epoch=003 train_loss=0.745760 val_loss=0.440708
+2026-07-07 16:58:47,888 | INFO | tcn_gru_attention pred_len=4 epoch=004 train_loss=0.700869 val_loss=0.439178
+2026-07-07 16:58:49,006 | INFO | tcn_gru_attention pred_len=4 epoch=005 train_loss=0.638645 val_loss=0.426798
+2026-07-07 16:58:50,087 | INFO | tcn_gru_attention pred_len=4 epoch=006 train_loss=0.508703 val_loss=0.401689
+2026-07-07 16:58:51,330 | INFO | tcn_gru_attention pred_len=4 epoch=007 train_loss=0.392695 val_loss=0.345301
+2026-07-07 16:58:52,470 | INFO | tcn_gru_attention pred_len=4 epoch=008 train_loss=0.357673 val_loss=0.323880
+2026-07-07 16:58:59,306 | INFO | Running model=persistence pred_len=16
+2026-07-07 16:59:03,722 | INFO | Running model=tcn_gru_attention pred_len=16
+2026-07-07 16:59:05,527 | INFO | tcn_gru_attention pred_len=16 epoch=001 train_loss=1.029530 val_loss=0.565738
+2026-07-07 16:59:06,600 | INFO | tcn_gru_attention pred_len=16 epoch=002 train_loss=0.862467 val_loss=0.485348
+2026-07-07 16:59:07,658 | INFO | tcn_gru_attention pred_len=16 epoch=003 train_loss=0.816666 val_loss=0.476447
+2026-07-07 16:59:08,885 | INFO | tcn_gru_attention pred_len=16 epoch=004 train_loss=0.781081 val_loss=0.491490
+2026-07-07 16:59:09,962 | INFO | tcn_gru_attention pred_len=16 epoch=005 train_loss=0.746241 val_loss=0.502266
+2026-07-07 16:59:11,034 | INFO | tcn_gru_attention pred_len=16 epoch=006 train_loss=0.702473 val_loss=0.499768
+2026-07-07 16:59:11,034 | INFO | tcn_gru_attention pred_len=16 early stopping at epoch 6
+2026-07-07 16:59:16,101 | INFO | Training finished. Outputs saved to F:\Wind Power Prediction\wind_power_forecasting\outputs_raw

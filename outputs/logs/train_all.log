@@ -115,3 +115,26 @@
 2026-07-06 15:22:42,681 | INFO | Running model=tcn_gru_attention pred_len=16
 2026-07-06 15:22:43,052 | INFO | Skipping existing completed run model=tcn_gru_attention pred_len=16
 2026-07-06 15:22:43,341 | INFO | Training finished. Outputs saved to F:\Wind Power Prediction\wind_power_forecasting\outputs
+2026-07-06 16:10:56,911 | INFO | Starting project training with config=configs/default.yaml
+2026-07-06 16:10:56,912 | INFO | Using device=cpu
+2026-07-06 16:13:56,779 | INFO | Starting project training with config=configs/default.yaml
+2026-07-06 16:13:56,779 | INFO | Using device=cuda
+2026-07-06 16:15:36,524 | INFO | Running model=persistence pred_len=1
+2026-07-06 16:15:36,561 | INFO | Skipping existing completed run model=persistence pred_len=1
+2026-07-06 16:15:36,561 | INFO | Running model=lstm pred_len=1
+2026-07-06 16:15:36,595 | INFO | Skipping existing completed run model=lstm pred_len=1
+2026-07-06 16:15:36,595 | INFO | Running model=gru pred_len=1
+2026-07-06 16:15:36,626 | INFO | Skipping existing completed run model=gru pred_len=1
+2026-07-06 16:15:36,626 | INFO | Running model=tcn pred_len=1
+2026-07-06 16:15:36,655 | INFO | Skipping existing completed run model=tcn pred_len=1
+2026-07-06 16:15:36,655 | INFO | Running model=tcn_gru_attention pred_len=1
+2026-07-06 16:15:36,691 | INFO | Skipping existing completed run model=tcn_gru_attention pred_len=1
+2026-07-06 16:15:38,879 | INFO | Running model=persistence pred_len=4
+2026-07-06 16:15:38,961 | INFO | Skipping existing completed run model=persistence pred_len=4
+2026-07-06 16:15:38,961 | INFO | Running model=tcn_gru_attention pred_len=4
+2026-07-06 16:15:39,051 | INFO | Skipping existing completed run model=tcn_gru_attention pred_len=4
+2026-07-06 16:15:41,344 | INFO | Running model=persistence pred_len=16
+2026-07-06 16:15:41,662 | INFO | Skipping existing completed run model=persistence pred_len=16
+2026-07-06 16:15:41,662 | INFO | Running model=tcn_gru_attention pred_len=16
+2026-07-06 16:15:41,978 | INFO | Skipping existing completed run model=tcn_gru_attention pred_len=16
+2026-07-06 16:15:42,246 | INFO | Training finished. Outputs saved to F:\Wind Power Prediction\wind_power_forecasting\outputs

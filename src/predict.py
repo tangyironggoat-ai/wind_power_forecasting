@@ -23,6 +23,7 @@ if str(ROOT) not in sys.path:
 
 from src.models import build_model
 from src.preprocessing import load_scalers, inverse_transform_target
+from src.data_loader import add_turbine_static_features, canonical_wind_name, impute_wind_missing_spatial
 from src.utils import load_config, project_root, resolve_path, select_device
 
 
@@ -36,7 +37,55 @@ def load_checkpoint(model_path: Path, device: torch.device) -> dict:
     return torch.load(model_path, map_location=device, weights_only=False)
 
 
-def prepare_recent_features(input_csv: Path, feature_columns: list[str], input_len: int) -> pd.DataFrame:
+def build_prediction_result(config: dict, recent: pd.DataFrame, pred: np.ndarray) -> pd.DataFrame:
+    """把模型输出整理成统一的预测结果表。"""
+    pred_len = len(pred)
+    if "timestamp" in recent.columns and recent["timestamp"].notna().any():
+        last_time = pd.to_datetime(recent["timestamp"].iloc[-1])
+        future_times = pd.date_range(
+            last_time + pd.Timedelta(minutes=int(config["data"]["freq_minutes"])),
+            periods=pred_len,
+            freq=f"{int(config['data']['freq_minutes'])}min",
+        )
+    else:
+        future_times = [None] * pred_len
+
+    return pd.DataFrame(
+        {
+            "step": np.arange(1, pred_len + 1),
+            "target_timestamp": future_times,
+            "predicted_power_mw": pred,
+        }
+    )
+
+
+def save_prediction_result(result: pd.DataFrame, output_csv: str | Path, root: Path) -> pd.DataFrame:
+    output_path = resolve_path(output_csv, root)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    result.to_csv(output_path, index=False, encoding="utf-8-sig")
+    return result
+
+
+def normalize_wind_column_names(frame: pd.DataFrame) -> pd.DataFrame:
+    """把推理输入里的 S1/S01/S15★ 等风机列统一成训练时的 S01/S15 格式。"""
+    rename_map = {}
+    existing = set(frame.columns)
+    for col in frame.columns:
+        text = str(col).strip()
+        if not text.upper().startswith("S"):
+            continue
+        canonical = canonical_wind_name(text)
+        if canonical != text and canonical not in existing:
+            rename_map[col] = canonical
+    return frame.rename(columns=rename_map)
+
+
+def prepare_recent_features(
+    input_csv: Path,
+    feature_columns: list[str],
+    input_len: int,
+    data_metadata: dict | None = None,
+) -> pd.DataFrame:
     """准备最近 input_len 个时间步的输入特征。
 
     如果训练时使用 aggregate 风速特征，而输入 CSV 只有 S01/S02/...，
@@ -45,6 +94,7 @@ def prepare_recent_features(input_csv: Path, feature_columns: list[str], input_l
     if not input_csv.exists():
         raise FileNotFoundError(f"Input CSV not found: {input_csv}")
     frame = pd.read_csv(input_csv, encoding="utf-8-sig")
+    frame = normalize_wind_column_names(frame)
     if "timestamp" in frame.columns:
         frame["timestamp"] = pd.to_datetime(frame["timestamp"], errors="coerce")
         frame = frame.sort_values("timestamp")
@@ -81,6 +131,31 @@ def prepare_recent_features(input_csv: Path, feature_columns: list[str], input_l
         frame["dayofyear_sin"] = np.sin(2 * np.pi * day_of_year / 366.0)
         frame["dayofyear_cos"] = np.cos(2 * np.pi * day_of_year / 366.0)
 
+    data_metadata = data_metadata or {}
+    # raw_spatial_impute 模型推理时，按训练保存的风机元数据复现插补值和 missing flag。
+    expected_flag_cols = [col for col in data_metadata.get("wind_missing_flag_columns", []) if col in feature_columns]
+    if expected_flag_cols and any(col not in frame.columns for col in expected_flag_cols):
+        turbine_metadata = pd.DataFrame(data_metadata.get("turbine_static_metadata", []))
+        used_wind_cols = data_metadata.get("used_wind_columns") or [
+            col for col in feature_columns if str(col).upper().startswith("S") and not str(col).endswith("_missing_flag")
+        ]
+        k_neighbors = int(data_metadata.get("wind_imputation_details", {}).get("k_neighbors", 4))
+        frame, _, _ = impute_wind_missing_spatial(frame, used_wind_cols, turbine_metadata, k_neighbors=k_neighbors)
+        for flag_col in expected_flag_cols:
+            if flag_col not in frame.columns:
+                frame[flag_col] = 0.0
+
+    # raw+静态空间特征模型推理时，按训练保存的风机元数据复现同一套派生特征。
+    expected_static_cols = [
+        col for col in data_metadata.get("turbine_static_feature_columns", []) if col in feature_columns
+    ]
+    if expected_static_cols and any(col not in frame.columns for col in expected_static_cols):
+        turbine_metadata = pd.DataFrame(data_metadata.get("turbine_static_metadata", []))
+        used_wind_cols = data_metadata.get("used_wind_columns") or [
+            col for col in feature_columns if str(col).upper().startswith("S")
+        ]
+        frame, _, _ = add_turbine_static_features(frame, used_wind_cols, turbine_metadata)
+
     missing = [col for col in feature_columns if col not in frame.columns]
     if missing:
         raise PredictionInputError(f"Input CSV is missing required feature columns: {missing}")
@@ -101,6 +176,12 @@ def predict_from_csv(config_path: str | Path, input_csv: str | Path, output_csv:
     root = project_root()
     model_dir = resolve_path(config["output"]["model_dir"], root)
     device = select_device(config)
+    feature_config = {}
+    feature_config_path = model_dir / "feature_config.json"
+    if feature_config_path.exists():
+        with feature_config_path.open("r", encoding="utf-8") as handle:
+            feature_config = json.load(handle)
+    data_metadata = feature_config.get("data_metadata", {})
 
     if model_path is None:
         registry_path = model_dir / "model_registry.json"
@@ -111,6 +192,12 @@ def predict_from_csv(config_path: str | Path, input_csv: str | Path, output_csv:
         best = registry.get("best_overall")
         if not best:
             raise FileNotFoundError("No best_overall entry in model_registry.json.")
+        if str(best["model"]).lower() == "persistence":
+            pred_len = int(best["pred_len"])
+            input_len = int(feature_config.get("input_len", config.get("task", {}).get("input_len", 1)))
+            recent = prepare_recent_features(resolve_path(input_csv, root), ["actual_power_mw"], input_len)
+            pred = np.repeat(float(recent["actual_power_mw"].iloc[-1]), pred_len)
+            return save_prediction_result(build_prediction_result(config, recent, pred), output_csv, root)
         model_path = model_dir / f"best_{best['model']}_pred{int(best['pred_len'])}.pt"
     else:
         model_path = resolve_path(model_path, root)
@@ -124,7 +211,7 @@ def predict_from_csv(config_path: str | Path, input_csv: str | Path, output_csv:
         raise FileNotFoundError(f"No scaler found for pred_len={pred_len}.")
     scaler = scalers[pred_len]
 
-    recent = prepare_recent_features(resolve_path(input_csv, root), feature_columns, input_len)
+    recent = prepare_recent_features(resolve_path(input_csv, root), feature_columns, input_len, data_metadata=data_metadata)
     x = recent[feature_columns].to_numpy(dtype="float32")[None, :, :]
     # 使用训练时保存的 feature_scaler，不重新 fit，保证推理和训练口径一致。
     x_scaled = scaler.feature_scaler.transform(x.reshape(-1, x.shape[-1])).reshape(x.shape).astype("float32")
@@ -138,23 +225,7 @@ def predict_from_csv(config_path: str | Path, input_csv: str | Path, output_csv:
     # 模型输出是标准化后的功率，需要反归一化回 MW。
     pred = inverse_transform_target(pred_scaled, scaler)[0]
 
-    if "timestamp" in recent.columns and recent["timestamp"].notna().any():
-        last_time = pd.to_datetime(recent["timestamp"].iloc[-1])
-        future_times = pd.date_range(last_time + pd.Timedelta(minutes=int(config["data"]["freq_minutes"])), periods=pred_len, freq=f"{int(config['data']['freq_minutes'])}min")
-    else:
-        future_times = [None] * pred_len
-
-    result = pd.DataFrame(
-        {
-            "step": np.arange(1, pred_len + 1),
-            "target_timestamp": future_times,
-            "predicted_power_mw": pred,
-        }
-    )
-    output_path = resolve_path(output_csv, root)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    result.to_csv(output_path, index=False, encoding="utf-8-sig")
-    return result
+    return save_prediction_result(build_prediction_result(config, recent, pred), output_csv, root)
 
 
 def main():

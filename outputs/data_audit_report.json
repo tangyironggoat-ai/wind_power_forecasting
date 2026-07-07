@@ -31,7 +31,7 @@
               "column": "场站名称 *",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -41,7 +41,7 @@
               "column": "业态*",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -101,7 +101,7 @@
               "column": "海拔（米）",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -111,7 +111,7 @@
               "column": "调度机构",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -121,7 +121,7 @@
               "column": "所属集控中心",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -213,7 +213,7 @@
               "column": "风机编号",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -223,7 +223,7 @@
               "column": "风机型号",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -323,7 +323,7 @@
               "column": "并网时间",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -333,7 +333,7 @@
               "column": "是否样板机",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -343,7 +343,7 @@
               "column": "是否参与预测",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -396,7 +396,7 @@
                 "否",
                 "是"
               ],
-              "time_col": "3600",
+              "time_col": "2022.06.11",
               "power_cols": [],
               "wind_cols": [
                 "S1"
@@ -421,7 +421,7 @@
                 "否",
                 "是"
               ],
-              "time_col": "3600",
+              "time_col": "2022.06.11",
               "power_cols": [],
               "wind_cols": [
                 "S2"
@@ -446,7 +446,7 @@
                 "否",
                 "是"
               ],
-              "time_col": "3600",
+              "time_col": "2022.06.11",
               "power_cols": [],
               "wind_cols": [
                 "S3"
@@ -527,7 +527,7 @@
               "column": "时间",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "datetime64[us]",
+              "dtype": "datetime64[ns]",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -561,7 +561,7 @@
               "numeric_count": 35136,
               "min": 0.0,
               "max": 49.99,
-              "mean": 4.728772398679418
+              "mean": 4.728772398679417
             },
             {
               "column": "S04",
@@ -601,7 +601,7 @@
               "numeric_count": 35136,
               "min": 0.0,
               "max": 17.08,
-              "mean": 4.667475979052824
+              "mean": 4.667475979052822
             },
             {
               "column": "S08",
@@ -611,7 +611,7 @@
               "numeric_count": 35136,
               "min": 0.0,
               "max": 28.627,
-              "mean": 4.5764901810109295
+              "mean": 4.576490181010929
             },
             {
               "column": "S09",
@@ -621,7 +621,7 @@
               "numeric_count": 35136,
               "min": 0.0,
               "max": 49.956,
-              "mean": 4.064982155054644
+              "mean": 4.064982155054645
             },
             {
               "column": "S10",
@@ -651,7 +651,7 @@
               "numeric_count": 35136,
               "min": 0.09,
               "max": 17.488,
-              "mean": 4.050594803051002
+              "mean": 4.050594803051003
             },
             {
               "column": "S13",
@@ -681,7 +681,7 @@
               "numeric_count": 35136,
               "min": 0.02,
               "max": 18.892,
-              "mean": 3.653034266848816
+              "mean": 3.6530342668488163
             },
             {
               "column": "S16",
@@ -701,7 +701,7 @@
               "numeric_count": 35136,
               "min": 0.0,
               "max": 17.08,
-              "mean": 4.667475979052824
+              "mean": 4.667475979052822
             },
             {
               "column": "S18★",
@@ -711,7 +711,7 @@
               "numeric_count": 35136,
               "min": 0.0,
               "max": 74.968,
-              "mean": 3.672212317850638
+              "mean": 3.672212317850637
             },
             {
               "column": "S19",
@@ -721,7 +721,7 @@
               "numeric_count": 35136,
               "min": 0.0,
               "max": 20.154,
-              "mean": 4.816524590163934
+              "mean": 4.816524590163935
             },
             {
               "column": "S20",
@@ -731,7 +731,7 @@
               "numeric_count": 35136,
               "min": 0.08,
               "max": 19.14,
-              "mean": 4.676835211748634
+              "mean": 4.676835211748633
             },
             {
               "column": "S21",
@@ -751,7 +751,7 @@
               "numeric_count": 35136,
               "min": 0.0,
               "max": 21.618,
-              "mean": 4.190227829007286
+              "mean": 4.190227829007287
             },
             {
               "column": "S23",
@@ -771,7 +771,7 @@
               "numeric_count": 35136,
               "min": 0.0,
               "max": 20.226,
-              "mean": 4.141830031876139
+              "mean": 4.141830031876138
             },
             {
               "column": "S25",
@@ -1005,10 +1005,10 @@
             "7层高度",
             "轮毂高度"
           ],
-          "time_col": "海拔（米）",
+          "time_col": null,
           "power_cols": [],
           "wind_cols": [],
-          "score": 8,
+          "score": 0,
           "field_stats": [
             {
               "column": "测风塔编号",
@@ -1024,7 +1024,7 @@
               "column": "测风塔名称",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -1124,7 +1124,7 @@
               "column": "7层高度",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -1159,10 +1159,10 @@
                 "7层高度",
                 "轮毂高度"
               ],
-              "time_col": "海拔（米）",
+              "time_col": null,
               "power_cols": [],
               "wind_cols": [],
-              "score": 8
+              "score": 0
             },
             {
               "header_row": 1,
@@ -1218,7 +1218,7 @@
               "column": "时间",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -1303,7 +1303,7 @@
               "column": "时间",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "datetime64[us]",
+              "dtype": "datetime64[ns]",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -1317,7 +1317,7 @@
               "numeric_count": 35136,
               "min": 0.0,
               "max": 100.0,
-              "mean": 14.999169264628872
+              "mean": 14.999169264628868
             },
             {
               "column": "Unnamed: 2",
@@ -1337,7 +1337,7 @@
               "numeric_count": 35136,
               "min": -0.001278,
               "max": 99.734441,
-              "mean": 16.8607349047985
+              "mean": 16.860734904798502
             },
             {
               "column": "实发电量（MWh）",
@@ -1347,7 +1347,7 @@
               "numeric_count": 35136,
               "min": -0.0003195,
               "max": 24.93361025,
-              "mean": 4.215183726199625
+              "mean": 4.2151837261996254
             },
             {
               "column": "出清电量（MWh）",
@@ -1367,7 +1367,7 @@
               "numeric_count": 35136,
               "min": 1.0,
               "max": 3.25,
-              "mean": 1.1216022722690782
+              "mean": 1.1216022722690784
             },
             {
               "column": "偏差电量(MWh）",
@@ -1528,7 +1528,7 @@
               "column": "时间",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "datetime64[us]",
+              "dtype": "datetime64[ns]",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -1612,7 +1612,7 @@
               "column": "时间（每15分钟）",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "datetime64[us]",
+              "dtype": "datetime64[ns]",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -1723,7 +1723,7 @@
               "column": "时间（每15分钟）",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "datetime64[us]",
+              "dtype": "datetime64[ns]",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -1876,7 +1876,7 @@
               "column": "场站名称 *",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -1886,7 +1886,7 @@
               "column": "业态*",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -1946,7 +1946,7 @@
               "column": "海拔（米）",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -1956,7 +1956,7 @@
               "column": "调度机构",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -1966,7 +1966,7 @@
               "column": "所属集控中心",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -2058,7 +2058,7 @@
               "column": "风机编号",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -2068,7 +2068,7 @@
               "column": "风机型号",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -2168,7 +2168,7 @@
               "column": "并网时间",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -2178,7 +2178,7 @@
               "column": "是否样板机",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -2188,7 +2188,7 @@
               "column": "是否参与预测",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -2241,7 +2241,7 @@
                 "否",
                 "是"
               ],
-              "time_col": "3600",
+              "time_col": "2022.06.11",
               "power_cols": [],
               "wind_cols": [
                 "S1"
@@ -2266,7 +2266,7 @@
                 "否",
                 "是"
               ],
-              "time_col": "3600",
+              "time_col": "2022.06.11",
               "power_cols": [],
               "wind_cols": [
                 "S2"
@@ -2291,7 +2291,7 @@
                 "否",
                 "是"
               ],
-              "time_col": "3600",
+              "time_col": "2022.06.11",
               "power_cols": [],
               "wind_cols": [
                 "S3"
@@ -2372,7 +2372,7 @@
               "column": "时间",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "datetime64[us]",
+              "dtype": "datetime64[ns]",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -2456,7 +2456,7 @@
               "numeric_count": 34941,
               "min": 0.04,
               "max": 36.2,
-              "mean": 4.591694055693884
+              "mean": 4.591694055693885
             },
             {
               "column": "S09",
@@ -2466,7 +2466,7 @@
               "numeric_count": 34941,
               "min": 0.094,
               "max": 49.801,
-              "mean": 4.464887696402506
+              "mean": 4.464887696402507
             },
             {
               "column": "S10",
@@ -2476,7 +2476,7 @@
               "numeric_count": 34941,
               "min": 0.0,
               "max": 19.535,
-              "mean": 3.9249966801179133
+              "mean": 3.9249966801179124
             },
             {
               "column": "S11",
@@ -2506,7 +2506,7 @@
               "numeric_count": 34941,
               "min": 0.018,
               "max": 17.36,
-              "mean": 4.100040754414584
+              "mean": 4.100040754414585
             },
             {
               "column": "S14",
@@ -2526,7 +2526,7 @@
               "numeric_count": 34941,
               "min": 0.028,
               "max": 49.897,
-              "mean": 3.6707531553189665
+              "mean": 3.670753155318966
             },
             {
               "column": "S16",
@@ -2546,7 +2546,7 @@
               "numeric_count": 34941,
               "min": 0.082,
               "max": 20.886,
-              "mean": 3.527808706104576
+              "mean": 3.5278087061045764
             },
             {
               "column": "S18★",
@@ -2556,7 +2556,7 @@
               "numeric_count": 34941,
               "min": 0.0,
               "max": 49.99,
-              "mean": 3.7477984888812568
+              "mean": 3.747798488881257
             },
             {
               "column": "S19",
@@ -2566,7 +2566,7 @@
               "numeric_count": 34941,
               "min": 0.028,
               "max": 17.88,
-              "mean": 4.811078017229043
+              "mean": 4.811078017229044
             },
             {
               "column": "S20",
@@ -2606,7 +2606,7 @@
               "numeric_count": 34941,
               "min": 0.088,
               "max": 15.842,
-              "mean": 3.5998457113419766
+              "mean": 3.599845711341976
             },
             {
               "column": "S24",
@@ -2616,7 +2616,7 @@
               "numeric_count": 34941,
               "min": 0.104,
               "max": 27.645,
-              "mean": 4.235686099424744
+              "mean": 4.235686099424745
             },
             {
               "column": "S25",
@@ -2850,10 +2850,10 @@
             "7层高度",
             "轮毂高度"
           ],
-          "time_col": "海拔（米）",
+          "time_col": null,
           "power_cols": [],
           "wind_cols": [],
-          "score": 8,
+          "score": 0,
           "field_stats": [
             {
               "column": "测风塔编号",
@@ -2869,7 +2869,7 @@
               "column": "测风塔名称",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -2969,7 +2969,7 @@
               "column": "7层高度",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -3004,10 +3004,10 @@
                 "7层高度",
                 "轮毂高度"
               ],
-              "time_col": "海拔（米）",
+              "time_col": null,
               "power_cols": [],
               "wind_cols": [],
-              "score": 8
+              "score": 0
             },
             {
               "header_row": 1,
@@ -3063,7 +3063,7 @@
               "column": "时间",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "str",
+              "dtype": "object",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -3152,7 +3152,7 @@
               "column": "时间",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "datetime64[us]",
+              "dtype": "datetime64[ns]",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -3176,7 +3176,7 @@
               "numeric_count": 34944,
               "min": 0.0,
               "max": 100.0,
-              "mean": 15.607248111263734
+              "mean": 15.607248111263738
             },
             {
               "column": "超短期240min（MW）",
@@ -3186,7 +3186,7 @@
               "numeric_count": 34937,
               "min": 0.0,
               "max": 98.829,
-              "mean": 14.68105006153934
+              "mean": 14.681050061539343
             },
             {
               "column": "Unnamed: 4",
@@ -3407,7 +3407,7 @@
               "column": "时间",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "datetime64[us]",
+              "dtype": "datetime64[ns]",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -3491,7 +3491,7 @@
               "column": "时间（每15分钟）",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "datetime64[us]",
+              "dtype": "datetime64[ns]",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -3505,7 +3505,7 @@
               "numeric_count": 34944,
               "min": -0.515534,
               "max": 96.017046,
-              "mean": 16.026956333104394
+              "mean": 16.026956333104398
             },
             {
               "column": "资源法-理论功率(MW)",
@@ -3525,7 +3525,7 @@
               "numeric_count": 34944,
               "min": -0.015,
               "max": 98.186,
-              "mean": 17.435148981227105
+              "mean": 17.43514898122711
             }
           ],
           "header_candidates": [
@@ -3602,7 +3602,7 @@
               "column": "时间（每15分钟）",
               "missing_count": 0,
               "missing_rate": 0.0,
-              "dtype": "datetime64[us]",
+              "dtype": "datetime64[ns]",
               "numeric_count": 0,
               "min": null,
               "max": null,
@@ -3616,7 +3616,7 @@
               "numeric_count": 34944,
               "min": 0.0,
               "max": 96.016,
-              "mean": 16.24594920444139
+              "mean": 16.245949204441395
             },
             {
               "column": "样板机法-可用功率（MW）",
@@ -3728,6 +3728,6 @@
   "pdf_summary": {
     "path": "F:\\Wind Power Prediction\\WindPower-Prediction-main\\model\\风功率预测关键技术及其研究应用综述_王磊.pdf",
     "pages": 15,
-    "first_page_excerpt": "第46卷 第2期 2026年2月 动 力 工 程 学 报 JournalofChineseSocietyofPowerEngineering Vol.46No.2 Feb.2026 收稿日期:2025-03-27 修订日期:2025-05-07 基金项目:国家自然科学基金资助项目(51775186) 作者简介:王 磊(1986—),男,河南确山人,博士,研究方向为风电机组故障,E-mail:hais1998@163.com。 文章编号:1674-7607(2026)02-0098-15 DOI:10.19805/j.cnki.jcspe.2026.250174 风功率预测关键技术及其研究应用综述 王 磊, 滕 伟, 武 鑫, 高青风, 柳亦兵 (华北电力大学 电站能量传递转化与系统教育部重点实验室,北京 102206) 摘 要:风电有显著的间歇 性 与 随 机 性 特 征,其 输 出 功 率 随 风 速 变 化 剧 烈 波 动,特 别 是 在 电 网 疏 散、渗透和并网方面,给电力系统的管理带来许多挑战。风功率预测技术作为缓解风电不确定性的 核心手段,对提升电网稳定性、降低弃风率、优化电力市场交易 及 推 动 风 电 可 持 续 发 展 具 有 重 要 意 义。系统地解析了风功率预测的类型划分、基本原理架构 及 主 流 方 法,深 入 对 比 物 理 建 模 法、统 计 分析法、机器学习法、组合法等风功率预测方法的适用场景、优势、局限及评价指标体系。在此基础 上,全面综述预测精度提升的关键技术路径,涵盖多源数据融合、深度学习算法优化、误差校正机制 等前沿研究方向,并总结最新研究成果。最后展望了风功率预测技术的未来发展趋势,提出基于数 字孪生、强化学习与气象耦合建模的创新解决方案。 关键词:风功率;预测;精度;机器学习;预测模型 中图分类号:TK83 文献标志码:A 学科分类号:470.30 AReviewofKeyTechnologiesandResearchApplicationsin WindPowerPrediction WANGLei, TENG Wei, WU Xin, GAOQingfeng, LIUYibing (KeyLaboratoryofPowerStationEnergyTransfer,ConversionandSystem,Ministry"
+    "first_page_excerpt": "第46卷 第2期 2026年2月 动 力 工 程 学 报 JournalofChineseSocietyofPowerEngineering Vol.46No.2 Feb.2026 收稿日期:2025-03-27 修订日期:2025-05-07 基金项目:国家自然科学基金资助项目(51775186) 作者简介:王 磊(1986—),男,河南确山人,博士,研究方向为风电机组故障,E-mail:hais1998@163.com。 文章编号:1674-7607(2026)02-0098-15 DOI:10.19805/j.cnki.jcspe.2026.250174 风功率预测关键技术及其研究应用综述 王 磊, 滕 伟, 武 鑫, 高青风, 柳亦兵 (华北电力大学 电站能量传递转化与系统教育部重点实验室,北京102206) 摘 要:风电有显著的间歇性与随机性特征,其输出功率随风速变化剧烈波动,特别是在电网疏 散、渗透和并网方面,给电力系统的管理带来许多挑战。风功率预测技术作为缓解风电不确定性的 核心手段,对提升电网稳定性、降低弃风率、优化电力市场交易及推动风电可持续发展具有重要意 义。系统地解析了风功率预测的类型划分、基本原理架构及主流方法,深入对比物理建模法、统计 分析法、机器学习法、组合法等风功率预测方法的适用场景、优势、局限及评价指标体系。在此基础 上,全面综述预测精度提升的关键技术路径,涵盖多源数据融合、深度学习算法优化、误差校正机制 等前沿研究方向,并总结最新研究成果。最后展望了风功率预测技术的未来发展趋势,提出基于数 字孪生、强化学习与气象耦合建模的创新解决方案。 关键词:风功率;预测;精度;机器学习;预测模型 中图分类号:TK83 文献标志码:A 学科分类号:470.30 AReviewofKeyTechnologiesandResearchApplicationsin WindPowerPrediction WANGLei, TENGWei, WUXin, GAOQingfeng, LIUYibing (KeyLaboratoryofPowerStationEnergyTransfer,ConversionandSystem,MinistryofEducation, NorthChinaElectricPowerUniversity,Beijing1022"
   }
 }

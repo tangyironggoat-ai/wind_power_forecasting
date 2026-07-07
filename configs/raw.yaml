@@ -1,0 +1,102 @@
+# raw 风速特征实验配置。
+# 适用场景：S01-S27 对应不同风机/测点，且经纬度、海拔或地形差异较大时，
+# 直接保留各测点风速列，让模型学习不同位置风速与全场功率之间的关系。
+project:
+  name: wind_power_forecasting_raw
+  seed: 42
+  device: auto
+
+data:
+  excel_path: ../WindPower-Prediction-main/model/历史数据集/风场25年历史数据表（15分钟）.xlsx
+  excel_paths:
+    - ../WindPower-Prediction-main/model/历史数据集/风场24年历史数据表（15分钟）.xlsx
+    - ../WindPower-Prediction-main/model/历史数据集/风场25年历史数据表（15分钟）.xlsx
+  pdf_path: ../WindPower-Prediction-main/model/风功率预测关键技术及其研究应用综述_王磊.pdf
+  sheet_power: auto
+  sheet_wind: auto
+  time_col: auto
+  target_col: auto
+  wind_cols: auto
+  capacity_mw: null
+  freq_minutes: 15
+  # raw：直接使用所有通过质量检查的 Sxx 风速列。
+  # 注意：缺失率超过 max_wind_missing_rate 的列仍会被剔除，例如当前数据中的 S16/S20。
+  feature_mode: raw
+  # 读取“风机信息”sheet 中的经纬度、海拔、单机容量、是否样板机等静态信息，
+  # 并生成容量加权风速、风速加权空间中心等特征，保留风机位置差异。
+  use_turbine_static_features: true
+  use_time_features: true
+  max_wind_missing_rate: 0.05
+  max_target_missing_rate: 0.05
+  target_interpolate_limit_steps: 4
+  min_effective_samples: 1000
+
+task:
+  input_len: 96
+  pred_lens: [1, 4, 16]
+  train_ratio: 0.7
+  val_ratio: 0.1
+  test_ratio: 0.2
+  window_stride: 1
+
+training:
+  batch_size: 1024
+  epochs: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 3
+  min_delta: 0.0001
+  loss: mse
+  optimizer: adamw
+  scheduler_factor: 0.5
+  scheduler_patience: 3
+  gradient_clip: 1.0
+  # raw 实验使用独立输出目录，首次运行不要跳过，避免误读 aggregate 旧结果。
+  skip_existing: false
+
+model_params:
+  # raw 模式输入维度更高，如果后续验证集表现稳定，可以再适度增大 hidden_size/channels。
+  lstm:
+    hidden_size: 32
+    num_layers: 1
+    dropout: 0.0
+  gru:
+    hidden_size: 32
+    num_layers: 1
+    dropout: 0.0
+  tcn:
+    channels: [16]
+    kernel_size: 3
+    dropout: 0.1
+  tcn_gru_attention:
+    tcn_channels: [8]
+    kernel_size: 3
+    gru_hidden_size: 16
+    gru_layers: 1
+    dropout: 0.1
+
+models:
+  run_models:
+    - persistence
+    - lstm
+    - gru
+    - tcn
+    - tcn_gru_attention
+  single_step_models:
+    - lstm
+    - gru
+    - tcn
+  multi_step_models:
+    - persistence
+    - tcn_gru_attention
+
+metrics:
+  mape_epsilon: 1.0
+
+output:
+  # 与 aggregate 基线分开保存，便于公平对比。
+  output_dir: outputs_raw
+  model_dir: models_raw
+  save_predictions: true
+  save_figures: true
+  save_logs: true

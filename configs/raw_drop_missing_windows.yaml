@@ -1,0 +1,98 @@
+# raw + 丢弃缺失窗口实验配置。
+# 适用场景：希望保留 S16/S20 等风机，但只用这些风机真实完整的时间段训练，不做任何风速插补。
+project:
+  name: wind_power_forecasting_raw_drop_missing_windows
+  seed: 42
+  device: auto
+
+data:
+  excel_path: ../WindPower-Prediction-main/model/历史数据集/风场25年历史数据表（15分钟）.xlsx
+  excel_paths:
+    - ../WindPower-Prediction-main/model/历史数据集/风场24年历史数据表（15分钟）.xlsx
+    - ../WindPower-Prediction-main/model/历史数据集/风场25年历史数据表（15分钟）.xlsx
+  pdf_path: ../WindPower-Prediction-main/model/风功率预测关键技术及其研究应用综述_王磊.pdf
+  sheet_power: auto
+  sheet_wind: auto
+  time_col: auto
+  target_col: auto
+  wind_cols: auto
+  capacity_mw: null
+  freq_minutes: 15
+  # 第四种策略：保留全部 Sxx 风机列，不插补风速。
+  # 任何包含缺失风速的滑动窗口都会在 build_windows 阶段被跳过。
+  feature_mode: raw_drop_missing_windows
+  use_turbine_static_features: true
+  use_time_features: true
+  # raw_drop_missing_windows 不会因为长缺失直接剔除 S16/S20；该阈值保留给 aggregate/raw 策略使用。
+  max_wind_missing_rate: 0.05
+  max_target_missing_rate: 0.05
+  target_interpolate_limit_steps: 4
+  min_effective_samples: 1000
+
+task:
+  input_len: 96
+  pred_lens: [1, 4, 16]
+  train_ratio: 0.7
+  val_ratio: 0.1
+  test_ratio: 0.2
+  window_stride: 1
+
+training:
+  batch_size: 1024
+  epochs: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 3
+  min_delta: 0.0001
+  loss: mse
+  optimizer: adamw
+  scheduler_factor: 0.5
+  scheduler_patience: 3
+  gradient_clip: 1.0
+  skip_existing: false
+
+model_params:
+  lstm:
+    hidden_size: 32
+    num_layers: 1
+    dropout: 0.0
+  gru:
+    hidden_size: 32
+    num_layers: 1
+    dropout: 0.0
+  tcn:
+    channels: [16]
+    kernel_size: 3
+    dropout: 0.1
+  tcn_gru_attention:
+    tcn_channels: [8]
+    kernel_size: 3
+    gru_hidden_size: 16
+    gru_layers: 1
+    dropout: 0.1
+
+models:
+  run_models:
+    - persistence
+    - lstm
+    - gru
+    - tcn
+    - tcn_gru_attention
+  single_step_models:
+    - lstm
+    - gru
+    - tcn
+  multi_step_models:
+    - persistence
+    - tcn_gru_attention
+
+metrics:
+  mape_epsilon: 1.0
+
+output:
+  # 与 aggregate/raw/raw_spatial_impute 实验分开保存。
+  output_dir: outputs_raw_drop_missing_windows
+  model_dir: models_raw_drop_missing_windows
+  save_predictions: true
+  save_figures: true
+  save_logs: true
